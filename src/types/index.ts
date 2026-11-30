@@ -1,3 +1,4 @@
+import type { ComponentType, SVGProps } from "react";
 import type {
   FieldPath,
   FieldValues,
@@ -17,3 +18,5 @@ export interface ServerValidationErrors<T extends FieldValues> {
   errors?: Partial<Record<FieldPath<T>, string>>;
   message?: string;
 }
+
+export type IconType = ComponentType<SVGProps<SVGSVGElement>>;

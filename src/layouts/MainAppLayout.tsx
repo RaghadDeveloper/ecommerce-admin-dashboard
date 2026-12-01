@@ -9,10 +9,10 @@ const MainAppLayout = () => {
   useMe();
 
   return (
-    <section className="grid grid-cols-[4rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)] grid-rows-[auto_1fr] h-dvh">
+    <section className="grid h-dvh grid-cols-[4rem_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] overflow-hidden lg:grid-cols-[20rem_minmax(0,1fr)]">
       <Header />
       <Sidebar />
-      <main className="bg-background p-5 overflow-auto">
+      <main className="col-start-2 row-start-2 min-h-0 min-w-0 overflow-auto bg-background p-5">
         <Outlet />
       </main>
     </section>

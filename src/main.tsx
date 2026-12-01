@@ -8,6 +8,7 @@ import { Provider } from "react-redux";
 import { store } from "./store";
 import AppBootstrap from "./components/AppBootstrap";
 import "./style/globals.css";
+import OrdersRealtime from "./components/OrdersRealtime";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -15,6 +16,7 @@ createRoot(document.getElementById("root")!).render(
       <QueryClientProvider client={queryClient}>
         <ReactQueryDevtools initialIsOpen={false} />
         <AppBootstrap />
+        <OrdersRealtime />
 
         <Toaster
           position="top-center"

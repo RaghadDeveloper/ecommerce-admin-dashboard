@@ -3,7 +3,7 @@ import OrdersTable from "../components/OrdersTable";
 
 const Orders = () => {
   return (
-    <div className="flex flex-col gap-8 h-full relative">
+    <div className="relative flex min-h-full flex-col gap-8">
       <Heading as="h2">Orders</Heading>
 
       <OrdersTable />

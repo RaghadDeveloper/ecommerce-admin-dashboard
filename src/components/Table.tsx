@@ -22,7 +22,7 @@ const TableContext = createContext({ columns: "" });
 const Table = ({ children, columns }: TableProps) => {
   return (
     <TableContext.Provider value={{ columns }}>
-      <div className="overflow-x-auto overflow-y-visible shadow-md h-fit rounded-md grid border border-border">
+      <div className="grid rounded-md border border-border shadow-md">
         {children}
       </div>
     </TableContext.Provider>

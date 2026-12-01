@@ -5,7 +5,7 @@ import ProductsTable from "../components/ProductsTable";
 
 const Products = () => {
   return (
-    <div className="flex flex-col gap-8 h-full relative">
+    <div className="relative flex min-h-full flex-col gap-8">
       <Heading as="h2">Products</Heading>
 
       <div className="flex flex-wrap items-end justify-between gap-4">

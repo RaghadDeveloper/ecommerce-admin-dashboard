@@ -22,7 +22,7 @@ const TableContext = createContext({ columns: "" });
 const Table = ({ children, columns }: TableProps) => {
   return (
     <TableContext.Provider value={{ columns }}>
-      <div className="overflow-x-auto shadow-md h-fit rounded-md grid border border-border">
+      <div className="overflow-x-auto overflow-y-visible shadow-md h-fit rounded-md grid border border-border">
         {children}
       </div>
     </TableContext.Provider>
@@ -55,7 +55,7 @@ const Row = ({ children, onClick }: TableRowProps) => {
 
   return (
     <div
-      className={`${commonStyle} ${columns} group 2xl:text-base last:border-none hover:bg-bg-secondary/80 dark:hover:bg-bg-secondary/40 hover:rounded-sm hover:shadow-md`}
+      className={`${commonStyle} ${columns} group 2xl:text-base last:border-none hover:bg-surface/80 dark:hover:bg-surface/40 hover:rounded-sm hover:shadow-md`}
       onClick={onClick}
     >
       {children}

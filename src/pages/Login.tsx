@@ -1,5 +1,5 @@
 import Heading from "../components/Heading";
-import LoginForm from "../features/auth/components/LoginForm";
+import LoginForm from "../components/LoginForm";
 import AuthLayout from "../layouts/AuthLayout";
 
 const Login = () => {

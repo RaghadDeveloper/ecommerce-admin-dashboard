@@ -1,4 +1,4 @@
-import type { ComponentType, SVGProps } from "react";
+import type { ComponentType, HTMLInputTypeAttribute, SVGProps } from "react";
 import type {
   FieldPath,
   FieldValues,
@@ -8,10 +8,15 @@ import type {
 
 export interface FormInput<T extends FieldValues> {
   name: Path<T>;
-  type: React.HTMLInputTypeAttribute;
+  label: string;
+  type: HTMLInputTypeAttribute | "textarea";
   placeholder: string;
   validation?: RegisterOptions<T>;
-  value?: string | number | readonly string[] | undefined;
+  maxLength?: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  required?: boolean;
 }
 
 export interface ServerValidationErrors<T extends FieldValues> {

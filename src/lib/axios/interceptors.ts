@@ -1,5 +1,7 @@
+import axios from "axios";
 import type { AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import { getAccessToken } from "./auth";
+import { clearAuthSession } from "../../features/auth/utils/authSession";
 
 export const setupInterceptors = (client: AxiosInstance) => {
   client.interceptors.request.use(
@@ -20,6 +22,10 @@ export const setupInterceptors = (client: AxiosInstance) => {
     (response) => response,
 
     (error) => {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        clearAuthSession();
+      }
+
       return Promise.reject(error);
     },
   );

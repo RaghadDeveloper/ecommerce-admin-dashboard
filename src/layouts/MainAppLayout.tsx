@@ -1,11 +1,9 @@
 import { Outlet } from "react-router";
-import { useInitializeAuth } from "../features/auth/hooks/useInitializeAuth";
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import { useMe } from "../features/auth/hooks/useMe";
 
 const MainAppLayout = () => {
-  useInitializeAuth();
   useMe();
 
   return (

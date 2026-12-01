@@ -15,7 +15,9 @@ export const useMe = () => {
     queryKey: ["auth", "me"],
     queryFn: getMeApi,
     enabled: !!accessToken,
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchInterval: 60 * 1000,
+    retry: false,
   });
 
   useEffect(() => {

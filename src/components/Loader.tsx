@@ -1,5 +1,5 @@
 const Loader = () => {
-  return <p>Loading...</p>;
+  return <div className="spinner" />;
 };
 
 export default Loader;

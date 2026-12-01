@@ -7,11 +7,16 @@ export interface User {
 export interface AuthState {
   user: User | null;
   accessToken: string | null;
-  refreshToken: string | null;
   initialized: boolean;
 }
 
 export interface LoginPayload {
   email: string;
   password: string;
+}
+
+export interface LoginResponse {
+  data: {
+    access_token: string;
+  };
 }

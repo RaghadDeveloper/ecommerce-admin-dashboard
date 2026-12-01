@@ -17,14 +17,14 @@ export const useProducts = () => {
   if (page) filters.page = page;
   filters.per_page = String(PAGE_SIZE);
 
-  const { data, isPending } = useQuery({
+  const query = useQuery({
     queryKey: ["products", filters],
     queryFn: async () => {
       const response = await getProductsApi(filters);
       return response.data;
     },
   });
-  const pageCount = Math.ceil(data?.pagination?.total_items / PAGE_SIZE);
+  const pageCount = Math.ceil(query.data?.pagination?.total_items / PAGE_SIZE);
 
   if (Number(page) < pageCount)
     queryClient.prefetchQuery({
@@ -50,5 +50,5 @@ export const useProducts = () => {
       },
     });
 
-  return { data, isPending };
+  return query;
 };

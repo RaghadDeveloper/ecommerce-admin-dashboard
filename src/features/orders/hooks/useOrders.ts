@@ -14,14 +14,14 @@ export const useOrders = () => {
     perPage: String(PAGE_SIZE),
   };
 
-  const { data, isPending } = useQuery({
+  const query = useQuery({
     queryKey: ["orders", filters],
     queryFn: async () => {
       const response = await getOrdersApi(filters);
       return response.data;
     },
   });
-  const pageCount = Math.ceil(data?.pagination?.total_items / PAGE_SIZE);
+  const pageCount = Math.ceil(query.data?.pagination?.total_items / PAGE_SIZE);
 
   if (Number(page) < pageCount)
     queryClient.prefetchQuery({
@@ -47,5 +47,5 @@ export const useOrders = () => {
       },
     });
 
-  return { data, isPending };
+  return query;
 };

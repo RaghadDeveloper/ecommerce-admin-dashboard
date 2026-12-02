@@ -14,3 +14,13 @@ export interface ProductFilters {
   page?: string;
   per_page?: string;
 }
+
+export interface ProductsListResponse {
+  data: Product[];
+  meta?: {
+    total?: number;
+  };
+  pagination?: {
+    total_items?: number;
+  };
+}

@@ -4,5 +4,6 @@ export const API = {
     CREATE: "/products",
     GET: "/products/:id",
     DELETE: "/products/:id",
+    STOCK_INITIALIZATION: "/products/:productId/stock-initialization",
   },
 } as const;

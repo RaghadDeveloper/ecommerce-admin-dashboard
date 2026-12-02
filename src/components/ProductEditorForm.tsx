@@ -12,10 +12,16 @@ import {
 } from "../utils/constants";
 
 import { useCreateProduct } from "../features/products/hooks/useCreateProduct";
+import { useRetryProductStockInitialization } from "../features/products/hooks/useRetryProductStockInitialization";
+import {
+  getServerErrorMessage,
+  getStockInitializationFailure,
+} from "../features/products/stockInitialization";
 import {
   fields,
   type ProductFormValues,
 } from "../features/products/constants/product-form";
+import ErrorMessage from "./ErrorMessage";
 
 type ValidationErrorResponse = {
   message?: string;
@@ -38,6 +44,10 @@ export default function ProductEditorForm({
   const [image, setImage] = useState<File | undefined>();
   const [imageError, setImageError] = useState<string>();
   const [imageInputKey, setImageInputKey] = useState(0);
+  const [stockInitializationFailure, setStockInitializationFailure] = useState<{
+    productId: number;
+    message: string;
+  } | null>(null);
 
   const {
     register,
@@ -51,6 +61,17 @@ export default function ProductEditorForm({
   });
 
   const { mutateAsync, isPending } = useCreateProduct();
+  const {
+    mutateAsync: retryStockInitialization,
+    isPending: isRetryingStockInitialization,
+  } = useRetryProductStockInitialization();
+
+  const resetProductForm = () => {
+    reset(initialProduct);
+    setImage(undefined);
+    setImageInputKey((prev) => prev + 1);
+    setStockInitializationFailure(null);
+  };
 
   const handleImageChange = (file?: File) => {
     setImage(file);
@@ -60,6 +81,7 @@ export default function ProductEditorForm({
   const onSubmit = async (values: ProductFormValues) => {
     clearErrors();
     setImageError(undefined);
+    setStockInitializationFailure(null);
 
     const formData = new FormData();
 
@@ -73,14 +95,16 @@ export default function ProductEditorForm({
 
     try {
       await mutateAsync(formData);
-
-      reset(initialProduct);
-      setImage(undefined);
-
-      setImageInputKey((prev) => prev + 1);
-
+      resetProductForm();
       onCloseModal?.();
     } catch (error) {
+      const stockFailure = getStockInitializationFailure(error);
+
+      if (stockFailure) {
+        setStockInitializationFailure(stockFailure);
+        return;
+      }
+
       const axiosError = error as AxiosError<ValidationErrorResponse>;
       const backendErrors = axiosError.response?.data?.errors;
 
@@ -103,7 +127,28 @@ export default function ProductEditorForm({
     }
   };
 
-  const locked = isPending;
+  const handleRetryStockInitialization = async () => {
+    if (!stockInitializationFailure) return;
+
+    try {
+      await retryStockInitialization(stockInitializationFailure.productId);
+      resetProductForm();
+      onCloseModal?.();
+    } catch (error) {
+      const message =
+        getServerErrorMessage(error) ??
+        "Unable to initialize product stock. Please try again.";
+
+      setStockInitializationFailure((failure) =>
+        failure ? { ...failure, message } : failure,
+      );
+    }
+  };
+
+  const locked =
+    isPending ||
+    isRetryingStockInitialization ||
+    stockInitializationFailure !== null;
 
   return (
     <div className="space-y-4">
@@ -172,6 +217,22 @@ export default function ProductEditorForm({
         <Button variation="primary" type="submit" disabled={locked}>
           {isPending ? "Saving..." : "Save Product"}
         </Button>
+
+        {stockInitializationFailure && (
+          <div className="space-y-3" role="alert">
+            <ErrorMessage error={stockInitializationFailure.message} />
+            <Button
+              variation="secondary"
+              type="button"
+              disabled={isRetryingStockInitialization}
+              onClick={handleRetryStockInitialization}
+            >
+              {isRetryingStockInitialization
+                ? "Retrying..."
+                : "Retry stock initialization"}
+            </Button>
+          </div>
+        )}
       </form>
     </div>
   );

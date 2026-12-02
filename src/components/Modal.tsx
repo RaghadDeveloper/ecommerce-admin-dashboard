@@ -138,7 +138,7 @@ const Window = ({ children, name }: WindowProps) => {
 
       <div
         ref={ref}
-        className="relative z-1001 w-full max-w-2xl rounded-xl bg-surface p-10 shadow-2xl transition-all duration-500"
+        className="relative z-1001 w-full max-w-2xl rounded-xl bg-surface p-10 shadow-2xl transition-all duration-500 overflow-auto max-h-[95vh]"
       >
         <button
           type="button"

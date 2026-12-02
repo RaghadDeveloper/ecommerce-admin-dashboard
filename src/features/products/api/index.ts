@@ -12,3 +12,11 @@ export const getProductApi = (id: string) =>
 
 export const deleteProductApi = (id: string) =>
   apiClient.delete(API.PRODUCTS.DELETE.replace(":id", id));
+
+export const retryProductStockInitializationApi = (productId: number) =>
+  apiClient.post(
+    API.PRODUCTS.STOCK_INITIALIZATION.replace(
+      ":productId",
+      String(productId),
+    ),
+  );
